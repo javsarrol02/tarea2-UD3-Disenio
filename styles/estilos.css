@@ -2,35 +2,52 @@
 
 * { box-sizing: border-box; }
 
-*:focus { outline: none; }
+/* PROBLEMA 1 */
+:focus { outline: 3px solid black;
+}
 
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 14px;
   line-height: 20px;
-  color: #999999;
+  color: #353535;
   background: #ffffff;
 }
 
-a { color: #8FA33F; }
+a { color: #7c9222; }
 
 /* Cabecera y menú */
 .cabecera {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  width: 1000px;
+  gap: 0.75rem 1.25rem;
+  max-width: 1000px;
+  width: 100%;
   margin: 0 auto;
-  padding: 12px 0;
+  padding: 0.75rem 1rem;
 }
-.cabecera__logo { display: block; width: 160px; height: auto; }
+.cabecera__logo {
+  display: block;
+  max-width: 160px;
+  width: 100%;
+  height: auto;
+}
+
 .menu__enlace {
   display: inline-block;
   margin-left: 20px;
   font-size: 15px;
   text-decoration: none;
-  color: #999999;
+  color: #353535;
+}
+
+.menu__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
 }
 
 /* Banner animado */
@@ -49,38 +66,81 @@ a { color: #8FA33F; }
 }
 
 /* Contenido */
-.principal { width: 1000px; margin: 0 auto; }
+.principal {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
 
 .hero { position: relative; margin-top: 20px; }
 .hero__imagen { display: block; width: 100%; height: 300px; object-fit: cover; border-radius: 8px; }
+
+/* Problema 2 */
 .hero__texto {
   position: absolute;
-  left: 30px;
-  bottom: 24px;
-  width: 520px;
-  padding: 18px 22px;
-  background: rgba(255, 255, 255, 0.92);
+  left: 1.5rem;
+  bottom: 1.5rem;
+  max-width: 520px;
+  width: calc(100% - 3rem);
+  padding: 1.125rem 1.375rem;
+  background: rgba(255, 255, 255, 0.95);
   border-radius: 8px;
 }
+/* Problema 2 */
+@media (max-width: 640px) {
+  .hero__imagen {
+    height: 180px;
+  }
+
+  .hero__texto {
+    position: static;
+    width: 100%;
+    max-width: none;
+    margin-top: 0.75rem;
+    padding: 1rem;
+    background: #f7f8f3;
+    border: 1px solid #dddddd;
+  }
+}
+
+
 .titulo-principal { font-size: 28px; line-height: 32px; font-weight: bold; color: #2B3318; margin-bottom: 8px; }
 .hero__descripcion { margin: 0 0 6px; font-size: 14px; }
 
 .seccion__titulo { font-size: 22px; color: #2B3318; margin: 36px 0 14px; }
 
 /* Productos */
-.productos { display: flex; gap: 20px; }
-.producto { width: 320px; border: 1px solid #dddddd; border-radius: 8px; padding: 16px; }
+.productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+.producto {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #6d6d6d;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+@media (max-width: 340px) {
+  .productos {
+    grid-template-columns: 1fr;
+  }
+}
+
 .producto__imagen { display: block; width: 100%; height: auto; border-radius: 6px; }
 .producto__nombre { font-size: 18px; color: #2B3318; margin: 12px 0 4px; }
 .producto__descripcion { margin: 0 0 8px; font-size: 13px; }
-.producto__precio { margin: 0 0 8px; font-size: 20px; font-weight: bold; color: #E0A43A; }
+.producto__precio { margin: 0 0 8px; font-size: 20px; font-weight: bold; color: #c9850f; }
 .producto__enlace { display: block; margin-bottom: 12px; font-size: 13px; }
 
 .boton {
   display: inline-block;
   padding: 10px 18px;
   background: #F0B84A;
-  color: #ffffff;
+  color: #2B3318;
   font-weight: bold;
   border-radius: 6px;
   cursor: pointer;
@@ -93,13 +153,20 @@ a { color: #8FA33F; }
 .tabla__fila--cabecera td { background: #2B3318; color: #ffffff; font-weight: bold; }
 
 /* Formulario */
-.formulario { display: flex; flex-direction: column; gap: 12px; width: 520px; }
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 520px;
+  width: 100%;
+}
+
 .formulario__control {
   width: 100%;
   padding: 10px 12px;
   font-size: 14px;
   font-family: inherit;
-  border: 1px solid #cccccc;
+  border: 1px solid #747474;
   border-radius: 6px;
 }
 .formulario__control--mensaje { height: 110px; resize: vertical; }
@@ -107,5 +174,5 @@ a { color: #8FA33F; }
 
 /* Pie */
 .pie { margin-top: 48px; padding: 24px 0; background: #f2f2f2; text-align: center; }
-.pie__texto { margin: 0 0 4px; font-size: 12px; color: #888888; }
-.pie__enlace { color: #888888; }
+.pie__texto { margin: 0 0 4px; font-size: 12px; color: #575757; }
+.pie__enlace { color: #575757; }
